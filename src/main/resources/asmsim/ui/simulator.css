@@ -1,0 +1,61 @@
+.root {
+    -fx-font-size: 13px;
+}
+
+.editor,
+.listing,
+.state-list,
+.register-value,
+.messages {
+    -fx-font-family: "Menlo", "Consolas", "DejaVu Sans Mono", monospace;
+}
+
+.pane-title {
+    -fx-font-weight: bold;
+    -fx-padding: 6 8 4 8;
+}
+
+.register-name {
+    -fx-font-weight: bold;
+}
+
+.register-value {
+    -fx-padding: 2 8 2 8;
+    -fx-background-color: -fx-control-inner-background;
+    -fx-border-color: -fx-box-border;
+    -fx-min-width: 110px;
+    -fx-alignment: center-right;
+}
+
+.register-value.changed {
+    -fx-background-color: #fff1b8;
+}
+
+.list-cell.current {
+    -fx-background-color: #cfe3ff;
+    -fx-text-fill: black;
+    -fx-font-weight: bold;
+}
+
+.list-cell.changed {
+    -fx-background-color: #fff1b8;
+    -fx-text-fill: black;
+}
+
+.list-cell.error {
+    -fx-text-fill: #b00020;
+}
+
+.status {
+    -fx-padding: 4 8 4 8;
+}
+
+.status.error {
+    -fx-text-fill: #b00020;
+    -fx-font-weight: bold;
+}
+
+.status.ok {
+    -fx-text-fill: #1b6e2d;
+    -fx-font-weight: bold;
+}
