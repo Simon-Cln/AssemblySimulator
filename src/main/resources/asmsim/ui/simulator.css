@@ -1,0 +1,228 @@
+/*
+ * Layout and colours of the simulator, on top of the AtlantaFX Primer theme.
+ * The -color-* variables come from the theme and follow light and dark mode.
+ */
+
+.simulator {
+    -changed-bg: -color-warning-subtle;
+    -changed-border: -color-warning-emphasis;
+}
+
+/* Syntax colours, one set per mode. */
+.simulator.dark {
+    -syntax-comment: #8b949e;
+    -syntax-section: #d2a8ff;
+    -syntax-mnemonic: #ff7b72;
+    -syntax-register: #79c0ff;
+    -syntax-number: #a5d6ff;
+    -syntax-label: #ffa657;
+    -syntax-variable: #7ee787;
+}
+
+.simulator.light {
+    -syntax-comment: #6e7781;
+    -syntax-section: #8250df;
+    -syntax-mnemonic: #cf222e;
+    -syntax-register: #0550ae;
+    -syntax-number: #0a3069;
+    -syntax-label: #953800;
+    -syntax-variable: #116329;
+}
+
+.tool-bar {
+    -fx-padding: 8 12 8 12;
+    -fx-spacing: 8;
+}
+
+.tool-bar .button {
+    -fx-background-color: -color-bg-subtle;
+    -fx-border-color: -color-border-default;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-text-fill: -color-fg-default;
+}
+
+.tool-bar .button:hover {
+    -fx-background-color: -color-border-muted;
+}
+
+.tool-bar .button.run-button {
+    -fx-background-color: -color-accent-emphasis;
+    -fx-border-color: -color-accent-emphasis;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.tool-bar .button.run-button:hover {
+    -fx-opacity: 0.9;
+}
+
+.tool-bar .button:disabled {
+    -fx-opacity: 0.45;
+}
+
+.split-pane {
+    -fx-padding: 0;
+}
+
+.pane-title {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-fg-muted;
+    -fx-padding: 10 12 6 12;
+}
+
+.section-body {
+    -fx-padding: 0 12 12 12;
+}
+
+/* Editor. */
+
+.editor {
+    -fx-font-family: "Menlo", "Consolas", "DejaVu Sans Mono", monospace;
+    -fx-font-size: 14px;
+    -fx-background-color: -color-bg-default;
+}
+
+.editor .text {
+    -fx-fill: -color-fg-default;
+    -fx-font-family: "Menlo", "Consolas", "DejaVu Sans Mono", monospace;
+    -fx-font-size: 14px;
+}
+
+.editor .caret {
+    -fx-stroke: -color-fg-default;
+}
+
+.editor .selection {
+    -fx-fill: -color-accent-muted;
+}
+
+.editor .lineno {
+    -fx-background-color: -color-bg-default;
+    -fx-text-fill: -color-fg-subtle;
+    -fx-font-family: "Menlo", "Consolas", "DejaVu Sans Mono", monospace;
+    -fx-font-size: 12px;
+    -fx-padding: 0 10 0 8;
+}
+
+.editor .text.comment  { -fx-fill: -syntax-comment; -fx-font-style: italic; }
+.editor .text.section  { -fx-fill: -syntax-section; -fx-font-weight: bold; }
+.editor .text.mnemonic { -fx-fill: -syntax-mnemonic; -fx-font-weight: bold; }
+.editor .text.register { -fx-fill: -syntax-register; }
+.editor .text.number   { -fx-fill: -syntax-number; }
+.editor .text.label    { -fx-fill: -syntax-label; }
+.editor .text.variable { -fx-fill: -syntax-variable; }
+
+.editor .paragraph-text.current-line {
+    -fx-background-color: -color-accent-subtle;
+    -fx-border-color: transparent transparent transparent -color-accent-emphasis;
+    -fx-border-width: 0 0 0 3;
+}
+
+.editor .paragraph-text.halted-line {
+    -fx-background-color: -color-success-subtle;
+    -fx-border-color: transparent transparent transparent -color-success-emphasis;
+    -fx-border-width: 0 0 0 3;
+}
+
+.editor .paragraph-text.error-line {
+    -fx-background-color: -color-danger-subtle;
+    -fx-border-color: transparent transparent transparent -color-danger-emphasis;
+    -fx-border-width: 0 0 0 3;
+}
+
+/* Registers. */
+
+.register-card {
+    -fx-background-color: -color-bg-subtle;
+    -fx-background-radius: 8;
+    -fx-border-color: -color-border-default;
+    -fx-border-radius: 8;
+    -fx-padding: 10 12 10 12;
+    -fx-min-width: 96;
+}
+
+.register-card:changed {
+    -fx-background-color: -changed-bg;
+    -fx-border-color: -changed-border;
+}
+
+.register-name {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-fg-muted;
+}
+
+.register-decimal {
+    -fx-font-family: "Menlo", "Consolas", "DejaVu Sans Mono", monospace;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.register-hex {
+    -fx-font-family: "Menlo", "Consolas", "DejaVu Sans Mono", monospace;
+    -fx-font-size: 11px;
+    -fx-text-fill: -color-fg-muted;
+}
+
+.counter-name {
+    -fx-text-fill: -color-fg-muted;
+}
+
+.counter-value {
+    -fx-font-family: "Menlo", "Consolas", "DejaVu Sans Mono", monospace;
+    -fx-font-weight: bold;
+}
+
+/* Memory and stack. */
+
+.memory,
+.stack,
+.messages {
+    -fx-font-family: "Menlo", "Consolas", "DejaVu Sans Mono", monospace;
+    -fx-border-width: 1 0 0 0;
+}
+
+.memory .number-column {
+    -fx-alignment: center-right;
+}
+
+.memory .table-row-cell:changed {
+    -fx-background-color: -changed-bg;
+}
+
+.stack .list-cell {
+    -fx-alignment: center-right;
+    -fx-padding: 0 14 0 12;
+    -fx-cell-size: 28;
+}
+
+.messages .list-cell {
+    -fx-padding: 0 12 0 12;
+    -fx-cell-size: 26;
+}
+
+.messages .list-cell.error {
+    -fx-text-fill: -color-danger-fg;
+}
+
+/* Status bar. */
+
+.status-bar {
+    -fx-padding: 6 12 6 12;
+    -fx-background-color: -color-bg-subtle;
+    -fx-border-color: -color-border-default transparent transparent transparent;
+}
+
+.chip {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 2 10 2 10;
+    -fx-background-radius: 10;
+}
+
+.chip.neutral { -fx-background-color: -color-accent-subtle;  -fx-text-fill: -color-accent-fg; }
+.chip.running { -fx-background-color: -color-warning-subtle; -fx-text-fill: -color-warning-fg; }
+.chip.ok      { -fx-background-color: -color-success-subtle; -fx-text-fill: -color-success-fg; }
+.chip.error   { -fx-background-color: -color-danger-subtle;  -fx-text-fill: -color-danger-fg; }
