@@ -14,9 +14,11 @@ public final class SimulatorApp extends Application {
     @Override
     public void start(Stage stage) {
         SimulatorView view = new SimulatorView(stage);
-        Scene scene = new Scene(view.root(), 1240, 780);
+        Scene scene = new Scene(view.root(), 1280, 800);
         scene.getStylesheets().add(SimulatorApp.class.getResource("simulator.css").toExternalForm());
         stage.setTitle("Assembly Simulator");
+        stage.setMinWidth(900);
+        stage.setMinHeight(560);
         stage.setScene(scene);
         stage.show();
     }
