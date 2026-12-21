@@ -14,7 +14,7 @@ LDA T0 VAR1
 LDA T1 var2
 BBG T1 T2 FUNCTION
 !useless commands that is served to jump over to my function
-BEQ T2 T3 WHRT
+BEQ T2 T3 FUNCTION
 ADD T0 T1
 LDA T3 4
 !hi this is my function

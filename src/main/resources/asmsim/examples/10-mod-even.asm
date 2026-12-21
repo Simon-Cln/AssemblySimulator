@@ -1,8 +1,8 @@
 !test MOD / is even
 
 #DATA
-A 2
-B 12
+A 12
+B 2
 RES 0
 
 #CODE

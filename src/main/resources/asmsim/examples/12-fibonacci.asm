@@ -19,4 +19,3 @@ BNE t3 0 loopFibo
 
 STR res t0
 HLT
-

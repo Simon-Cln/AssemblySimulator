@@ -16,4 +16,3 @@ BNE t1 0 loopFac
 
 STR res t0
 HLT
-

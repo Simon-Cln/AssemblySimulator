@@ -19,4 +19,3 @@ here:
 STR RES T0
 done:
 HLT
-
