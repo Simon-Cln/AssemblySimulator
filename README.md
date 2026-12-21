@@ -24,15 +24,27 @@ export JAVA_HOME="$(brew --prefix openjdk)/libexec/openjdk.jdk/Contents/Home"
 ./gradlew run
 ```
 
-- **Examples** loads one of the 14 bundled programs; **Open…** and
-  **Save as…** work with your own files.
-- **Assemble** (Cmd/Ctrl+B) checks the source and loads it in a fresh machine.
-  Errors are listed under *Messages*; click one to select its line.
-- **Step** (F10) executes one instruction, **Run** (F5) executes until `HLT`,
-  an error, or one million instructions. **Reset** puts the machine back in
-  its initial state.
-- The *Program* pane marks the next instruction. Registers and memory words
-  changed by the last action are highlighted.
+![The simulator running a loop, dark mode](docs/screenshot-dark.png)
+
+- **Editor.** Syntax colouring and line numbers. The program is assembled as
+  you type: lines with an error are marked in red and listed under
+  *Messages*; click a message to go to its line.
+- **Step** (F10) executes one instruction. The next instruction is marked in
+  the editor.
+- **Run** (F5) executes until `HLT` or an error. With the **Speed** slider on
+  *Instant* it runs at once, and gives control back after one million
+  instructions if the program loops forever. At a lower speed, from 1 to 100
+  instructions per second, you watch the program run and the button becomes
+  **Pause**.
+- **Reset** puts the machine back in its initial state.
+- **Registers** show each value in decimal and hexadecimal; **Memory** lists
+  every word declared or written; the **Stack** has its top first. What the
+  last action changed is highlighted.
+- **Examples** loads one of the 14 bundled programs; **Open…** (Cmd/Ctrl+O)
+  and **Save as…** (Cmd/Ctrl+S) work with your own files.
+- **Light mode / Dark mode** switches the theme.
+
+![Stepping through the factorial example, light mode](docs/screenshot-light.png)
 
 JavaFX prints an "Unsupported JavaFX configuration" warning at start-up
 because the application runs from the class path. It is harmless.
@@ -80,7 +92,7 @@ More in [src/main/resources/asmsim/examples](src/main/resources/asmsim/examples)
 | Path | Content |
 |---|---|
 | `src/main/java/asmsim/core` | Assembler and machine, with no dependency on the interface |
-| `src/main/java/asmsim/ui` | JavaFX interface |
+| `src/main/java/asmsim/ui` | JavaFX interface, themed with AtlantaFX, editor from RichTextFX |
 | `src/main/java/asmsim/Main.java` | Entry point and command line |
 | `src/test/java` | Tests; their names start with the SPEC rule they check |
 
